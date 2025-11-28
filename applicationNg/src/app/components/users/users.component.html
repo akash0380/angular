@@ -1,0 +1,98 @@
+<div class="loader" *ngIf="env.isContentLoading">
+  <mat-progress-spinner [color]="'warn'" [mode]="'indeterminate'"></mat-progress-spinner>
+</div>
+<div *ngIf="!env.isContentLoading">
+  <div class="container">
+    <div class="row">
+      <div>All Users | <a [routerLink]="['/addUser']">Add User</a></div>
+    </div>
+    <table mat-table [dataSource]="dataSource" class="mat-elevation-z8">
+      <ng-container matColumnDef="name">
+        <th mat-header-cell *matHeaderCellDef> Name </th>
+        <td mat-cell *matCellDef="let element"> {{element.name}} </td>
+      </ng-container>
+      <ng-container matColumnDef="email">
+        <th mat-header-cell *matHeaderCellDef> Email </th>
+        <td mat-cell *matCellDef="let element"> {{element.email}} </td>
+      </ng-container>
+      <ng-container matColumnDef="password">
+        <th mat-header-cell *matHeaderCellDef> Password </th>
+        <td mat-cell *matCellDef="let element"> {{element.password}} </td>
+      </ng-container>
+      <ng-container matColumnDef="status">
+        <th mat-header-cell *matHeaderCellDef> Status </th>
+        <td mat-cell *matCellDef="let element"> {{element.status.name}} </td>
+      </ng-container>
+      <ng-container matColumnDef="actions">
+        <th mat-header-cell *matHeaderCellDef> Actions </th>
+        <td mat-cell *matCellDef="let element">
+          <button class="btn btn-primary" (click)="setActionSource(element.id)" data-toggle="modal" data-target="#editModel">
+            <i class="material-icons">edit</i>
+          </button>
+          <button class="btn btn-primary" (click)="setActionSource(element.id)" data-toggle="modal" data-target="#deleteModel">
+            <i class="material-icons">delete</i>
+          </button>
+        </td>
+      </ng-container>
+      <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+      <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+    </table>
+  </div>
+</div>
+<!--for delete view starts-->
+<div class="modal fade" id="deleteModel" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+  <div class="modal-dialog" role="document">
+    <div class="modal-content">
+      <!-- <div class="modal-header">
+        <h5 class="modal-title" id="exampleModalLabel"></h5>
+        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div> -->
+      <div class="modal-body">
+        <div class="center">Are you sure to perform this action ?</div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+        <button type="button" class="btn btn-primary" (click)="delUser()" data-dismiss="modal">Confirm</button>
+      </div>
+    </div>
+  </div>
+</div>
+<!--for delete view ends-->
+<!--for edit view starts-->
+<div class="modal fade" id="editModel" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-lg" role="document">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="exampleModalLabel">Update User</h5>
+        <!-- <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button> -->
+      </div>
+      <div class="modal-body">
+          <mat-form-field>
+            <input matInput placeholder="Name" [(ngModel)]="userData.name">
+          </mat-form-field>&nbsp;
+          <mat-form-field>
+            <input matInput placeholder="Email" [(ngModel)]="userData.email">
+          </mat-form-field>&nbsp;
+          <mat-form-field>
+              <input matInput placeholder="Password" [type]="hide ? 'password' : 'text'" [(ngModel)]="userData.password">
+              <mat-icon matSuffix (click)="hide = !hide">{{hide ? 'visibility' : 'visibility_off'}}</mat-icon>
+          </mat-form-field>&nbsp;
+          <mat-form-field>
+            <input matInput [matDatepicker]="picker" placeholder="Choose a date">
+            <mat-datepicker-toggle matSuffix [for]="picker"></mat-datepicker-toggle>
+            <mat-datepicker #picker></mat-datepicker>
+          </mat-form-field>&nbsp;
+            <mat-checkbox [(ngModel)]="userData.email">Status</mat-checkbox>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+        <button type="button" class="btn btn-primary" (click)="delUser()">Update</button>
+      </div>
+    </div>
+  </div>
+</div>
+<!--for edit view ends-->

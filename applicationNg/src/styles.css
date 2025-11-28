@@ -1,0 +1,11 @@
+@import "~@angular/material/prebuilt-themes/indigo-pink.css";
+@import '~material-design-icons/iconfont/material-icons.css';
+.loader {
+    position: absolute;
+    top :30%;
+    left: 45%;
+    margin: auto;
+    }
+.center{
+    text-align: center;
+}

@@ -1,0 +1,12 @@
+.footer, .header, .appBackground{
+    background-color: #E8EBEF !important;
+}
+.removeFooterMargin{
+    margin-bottom:0 !important;
+}
+
+/* dev mode configuration starts */
+.header-text{
+    display: none;
+}
+/* dev mode configuration ends */

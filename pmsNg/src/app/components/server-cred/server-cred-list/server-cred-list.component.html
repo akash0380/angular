@@ -1,0 +1,39 @@
+<div id="layoutSidenav">
+    <app-sidebar></app-sidebar>
+    <div id="layoutSidenav_content">
+        <main>
+            <div class="container-fluid">
+                <h1 class="mt-4">Servers List<span class="pull-right"><button [routerLink]="['/serverCredAdd']" type="button" class="btn btn-primary">Add</button></span></h1><br>
+                <div class="table-responsive">
+                    <table class="table table-bordered" id="dataTable" width="100%" cellspacing="0">
+                        <thead>
+                            <tr>
+                                <th>Domain</th>
+                                <th>Username</th>
+                                <th>Password</th>
+                                <th>Client</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr *ngFor="let serverCred of serverCredList">
+                                <td>{{serverCred.domain}}</td>
+                                <td>{{serverCred.username}}</td>
+                                <td>{{serverCred.password}}
+                                    <a class="float-right spaceBetween" href=""><i class="fa fa-copy text-dark">
+                                        </i></a>
+                                    <a class="float-right spaceBetween" href=""><i class="fa fa-eye text-dark"> </i></a>
+                                </td>
+                                <td>{{serverCred.client}}</td>
+                                <td>
+                                    <a href="" class="spaceBetween"><i class="fa fa-edit text-success"> </i></a>
+                                    <a href="" class="spaceBetween"><i class="fa fa-trash text-danger"> </i></a>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
+    </div>
+</div>

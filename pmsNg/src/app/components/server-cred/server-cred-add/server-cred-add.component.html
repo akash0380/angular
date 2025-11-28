@@ -1,0 +1,35 @@
+<div id="layoutSidenav">
+    <app-sidebar></app-sidebar>
+    <div id="layoutSidenav_content">
+        <main>
+            <div class="container-fluid">
+                <br>
+                <form (ngSubmit)="onSubmit()">
+                    <fieldset>
+                        <legend>Add Server</legend>
+                        <div class="row">
+                            <div class="col">
+                                <input type="text" name="serverCred.username" [(ngModel)]="serverCred.username" placeholder="Username">
+                            </div>
+                            <div class="col">
+                                <input type="text" name="serverCred.domain" [(ngModel)]="serverCred.domain" placeholder="Domain Name">
+                            </div>
+                        </div>
+                        <br>
+                        <div class="row">
+                            <div class="col">
+                                <ckeditor [editor]="Editor" [(ngModel)]="serverCred.remark" name="serverCred.remark"></ckeditor>
+                            </div>
+                        </div>
+                        <br>
+                        <div class="row">
+                            <div class="col">
+                                <button class="btn btn-success" type="submit">Add</button>
+                            </div>
+                        </div>
+                    </fieldset>
+                </form>
+            </div>
+        </main>
+    </div>
+</div>

@@ -1,0 +1,16 @@
+<div class="sb-nav-fixed" [ngClass]="{'sb-sidenav-toggled': sidebarFlag}">
+    <div *ngIf="showLoadingIndicator" class="loadingio-spinner-pulse-ethklkiupc">
+        <div class="ldio-tgy2cm4pmsn">
+            <div></div>
+            <div></div>
+            <div></div>
+        </div>
+    </div>
+    <app-header></app-header>
+    <app-nav (shareSibebarStatusEvent)="getSidebarStatus($event)"></app-nav>
+    <router-outlet></router-outlet>
+    <app-footer></app-footer>
+    <div *ngIf="errorStatus" class="alert alert-danger pull-right">
+        Something went wrong <strong>please try after a min...</strong>
+    </div>
+</div>
